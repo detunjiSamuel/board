@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THERMAL Science Fair Board · Team TBD</title>
+<style>
+ @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+
+ :root {
+ --navy: #0D1B2A;
+ --orange: #FF6B35;
+ --red: #E63946;
+ --amber: #F4A261;
+ --white: #FFFFFF;
+ --light: #E8EDF2;
+ --mid: #8FA3B1;
+ --card: #132338;
+ --dark: #0A1520;
+ }
+
+ body {
+ background: #1a1a2e;
+ font-family: 'Inter', Arial, sans-serif;
+ color: var(--light);
+ padding: 20px;
+ }
+
+ /* ── BOARD WRAPPER ── */
+ .board {
+ max-width: 1200px;
+ margin: 0 auto;
+ background: var(--navy);
+ border-radius: 12px;
+ overflow: hidden;
+ box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+ }
+
+ /* ── HEADER BANNER ── */
+ .header {
+ background: linear-gradient(135deg, var(--navy) 0%, #152033 100%);
+ border-top: 6px solid var(--orange);
+ padding: 28px 40px 22px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ }
+
+ .header-left h1 {
+ font-size: 72px;
+ font-weight: 900;
+ color: var(--orange);
+ letter-spacing: 14px;
+ line-height: 1;
+ }
+
+ .header-left p {
+ font-size: 18px;
+ color: var(--light);
+ margin-top: 6px;
+ font-style: italic;
+ }
+
+ .header-right {
+ text-align: right;
+ }
+
+ .team-badge {
+ background: var(--orange);
+ color: white;
+ font-weight: 700;
+ font-size: 18px;
+ padding: 8px 22px;
+ border-radius: 30px;
+ display: inline-block;
+ margin-bottom: 8px;
+ }
+
+ .header-right p {
+ color: var(--mid);
+ font-size: 13px;
+ }
+
+ /* ── TAGLINE ── */
+ .tagline {
+ background: var(--card);
+ border-left: 5px solid var(--orange);
+ padding: 14px 40px;
+ font-size: 18px;
+ color: var(--amber);
+ font-style: italic;
+ font-weight: 600;
+ }
+
+ /* ── MAIN GRID ── */
+ .grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr 1fr;
+ gap: 0;
+ }
+
+ .col {
+ padding: 28px 28px;
+ border-right: 1px solid #1E3550;
+ }
+
+ .col:last-child { border-right: none; }
+
+ .col-title {
+ font-size: 11px;
+ font-weight: 700;
+ letter-spacing: 3px;
+ color: var(--orange);
+ text-transform: uppercase;
+ margin-bottom: 10px;
+ }
+
+ .col h2 {
+ font-size: 22px;
+ font-weight: 900;
+ color: var(--white);
+ margin-bottom: 16px;
+ line-height: 1.2;
+ }
+
+ /* ── STAT BLOCKS ── */
+ .stats-row {
+ display: flex;
+ gap: 10px;
+ margin-bottom: 16px;
+ }
+
+ .stat {
+ flex: 1;
+ background: var(--card);
+ border: 1.5px solid var(--orange);
+ border-radius: 8px;
+ padding: 12px 10px;
+ text-align: center;
+ }
+
+ .stat .val {
+ font-size: 28px;
+ font-weight: 900;
+ color: var(--orange);
+ display: block;
+ line-height: 1;
+ }
+
+ .stat .lbl {
+ font-size: 10px;
+ color: var(--mid);
+ margin-top: 4px;
+ line-height: 1.3;
+ }
+
+ /* ── BULLETS ── */
+ ul.points {
+ list-style: none;
+ padding: 0;
+ }
+
+ ul.points li {
+ padding: 6px 0 6px 18px;
+ position: relative;
+ font-size: 13px;
+ color: var(--light);
+ line-height: 1.5;
+ border-bottom: 1px solid #1a2d40;
+ }
+
+ ul.points li:last-child { border-bottom: none; }
+
+ ul.points li::before {
+ content: "▶";
+ position: absolute;
+ left: 0;
+ color: var(--orange);
+ font-size: 9px;
+ top: 9px;
+ }
+
+ /* ── PIPELINE STEPS ── */
+ .steps {
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ }
+
+ .step {
+ background: var(--card);
+ border: 1px solid var(--orange);
+ border-radius: 6px;
+ padding: 8px 12px;
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ font-size: 12px;
+ }
+
+ .step-num {
+ background: var(--orange);
+ color: white;
+ width: 24px;
+ height: 24px;
+ border-radius: 50%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-weight: 700;
+ font-size: 11px;
+ flex-shrink: 0;
+ }
+
+ .step-content strong {
+ color: var(--amber);
+ display: block;
+ font-size: 12px;
+ }
+
+ .step-content span {
+ color: var(--mid);
+ font-size: 11px;
+ }
+
+ .arrow {
+ text-align: center;
+ color: var(--orange);
+ font-size: 14px;
+ margin: -2px 0;
+ }
+
+ /* ── RESULTS CARDS ── */
+ .result-cards {
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ }
+
+ .result-card {
+ border-radius: 8px;
+ overflow: hidden;
+ border: 1.5px solid;
+ }
+
+ .result-card .rc-header {
+ padding: 6px 12px;
+ font-size: 11px;
+ font-weight: 700;
+ letter-spacing: 1px;
+ color: white;
+ }
+
+ .result-card .rc-body {
+ padding: 10px 12px;
+ background: var(--card);
+ }
+
+ .result-card .u-val {
+ font-size: 24px;
+ font-weight: 900;
+ color: var(--orange);
+ }
+
+ .result-card .rc-desc {
+ font-size: 11px;
+ color: var(--mid);
+ margin-top: 4px;
+ line-height: 1.4;
+ }
+
+ /* ── IMPACT GRID ── */
+ .impact-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 8px;
+ }
+
+ .impact-card {
+ background: var(--card);
+ border: 1px solid var(--orange);
+ border-radius: 8px;
+ padding: 12px;
+ }
+
+ .impact-card .iv {
+ font-size: 26px;
+ font-weight: 900;
+ color: var(--orange);
+ display: block;
+ }
+
+ .impact-card .iu {
+ font-size: 11px;
+ color: var(--amber);
+ margin: 2px 0;
+ display: block;
+ }
+
+ .impact-card .il {
+ font-size: 11px;
+ color: var(--mid);
+ }
+
+ /* ── CLAUDE AI SECTION ── */
+ .claude-box {
+ background: #0A1828;
+ border: 1.5px solid var(--orange);
+ border-radius: 8px;
+ padding: 14px;
+ margin-top: 12px;
+ }
+
+ .claude-box h3 {
+ color: var(--orange);
+ font-size: 13px;
+ font-weight: 700;
+ margin-bottom: 8px;
+ }
+
+ .feature-row {
+ display: flex;
+ gap: 8px;
+ margin-bottom: 6px;
+ }
+
+ .feature-icon {
+ font-size: 20px;
+ flex-shrink: 0;
+ width: 28px;
+ text-align: center;
+ }
+
+ .feature-text strong {
+ display: block;
+ font-size: 12px;
+ color: var(--amber);
+ }
+
+ .feature-text p {
+ font-size: 11px;
+ color: var(--mid);
+ line-height: 1.4;
+ }
+
+ /* ── BOTTOM BAR ── */
+ .footer {
+ background: var(--dark);
+ border-top: 3px solid var(--red);
+ padding: 14px 40px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ }
+
+ .footer p {
+ font-size: 12px;
+ color: var(--mid);
+ }
+
+ .footer strong {
+ color: var(--orange);
+ }
+
+ .stack-pills {
+ display: flex;
+ gap: 6px;
+ flex-wrap: wrap;
+ }
+
+ .pill {
+ background: var(--card);
+ border: 1px solid var(--amber);
+ border-radius: 20px;
+ padding: 3px 10px;
+ font-size: 11px;
+ color: var(--amber);
+ }
+
+ /* Print optimisation */
+ @media print {
+ body { background: white; padding: 0; }
+ .board { box-shadow: none; border-radius: 0; }
+ @page { margin: 1cm; size: A1 landscape; }
+ }
+</style>
+</head>
+<body>
+
+<div class="board">
+
+ <!-- HEADER -->
+ <div class="header">
+ <div class="header-left">
+ <h1>THERMAL</h1>
+ <p>Drone-Powered Building Heat Loss Detection</p>
+ </div>
+ <div class="header-right">
+ <div class="team-badge">Team TBD</div>
+ <p>Anthropic AI Hackathon</p>
+ <p style="margin-top:4px; color: var(--orange); font-size:13px;">Powered by Claude AI</p>
+ </div>
+ </div>
+
+ <!-- TAGLINE -->
+ <div class="tagline">
+ "Fly a drone over a street. Our AI tells every homeowner exactly where they're losing heat cutting survey costs from £500 to ~£2 per home."
+ </div>
+
+ <!-- MAIN 3-COLUMN GRID -->
+ <div class="grid">
+
+ <!-- COL 1: PROBLEM + HOW IT WORKS -->
+ <div class="col">
+ <div class="col-title">The Problem</div>
+ <h2>£500 a Survey. 47 Years to Survey One City.</h2>
+
+ <div class="stats-row">
+ <div class="stat">
+ <span class="val">£500</span>
+ <div class="lbl">Traditional on-site survey</div>
+ </div>
+ <div class="stat">
+ <span class="val">~£2</span>
+ <div class="lbl">Drone survey per home 🚁</div>
+ </div>
+ <div class="stat">
+ <span class="val">250×</span>
+ <div class="lbl">Cost reduction vs manual</div>
+ </div>
+ </div>
+
+ <ul class="points">
+ <li>A single thermal drone flight covers an entire street in ~10 minutes replacing thousands of pounds of individual surveys</li>
+ <li>Traditional surveys take 3 hours per home and cost £500+ at that rate, surveying Manchester alone would take 47 years</li>
+ <li>The government has £6bn to spend on home retrofit but no efficient way to identify which properties need it most urgently</li>
+ <li>THERMAL is the intelligence layer that turns cheap drone footage into actionable, prioritised retrofit decisions</li>
+ </ul>
+
+ <div style="margin-top:20px;">
+ <div class="col-title">How It Works</div>
+ <div class="steps">
+ <div class="step">
+ <div class="step-num">1</div>
+ <div class="step-content">
+ <strong>🚁 Drone Survey</strong>
+ <span>Thermal drone films a whole street (~10 min flight)</span>
+ </div>
+ </div>
+ <div class="arrow">▼</div>
+ <div class="step">
+ <div class="step-num">2</div>
+ <div class="step-content">
+ <strong>Detect Hotspots</strong>
+ <span>OpenCV threshold + contour detection isolates anomalies</span>
+ </div>
+ </div>
+ <div class="arrow">▼</div>
+ <div class="step">
+ <div class="step-num">3</div>
+ <div class="step-content">
+ <strong>Physics Engine</strong>
+ <span>U-value estimated: Q = U × A × ΔT</span>
+ </div>
+ </div>
+ <div class="arrow">▼</div>
+ <div class="step">
+ <div class="step-num">4</div>
+ <div class="step-content">
+ <strong>Claude AI Analysis</strong>
+ <span>Vision diagnosis: thermal bridge / missing insulation / seal failure</span>
+ </div>
+ </div>
+ <div class="arrow">▼</div>
+ <div class="step">
+ <div class="step-num">5</div>
+ <div class="step-content">
+ <strong>Retrofit Report</strong>
+ <span>Ranked list with GBP savings, CO₂ figures, grant eligibility</span>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- COL 2: CLAUDE AI + DEMO RESULTS -->
+ <div class="col">
+ <div class="col-title">Claude AI Layer</div>
+ <h2>Three Ways Claude Powers THERMAL</h2>
+
+ <div class="claude-box">
+ <h3>🔥 Vision Diagnosis</h3>
+ <div class="feature-row">
+ <div class="feature-text">
+ <p>Claude receives cropped thermal hotspot images plus building metadata (age, construction type, location) and identifies the root cause of heat loss with a recommended retrofit action.</p>
+ </div>
+ </div>
+ </div>
+
+ <div class="claude-box" style="margin-top:10px;">
+ <h3>🏗️ Building Classifier</h3>
+ <div class="feature-row">
+ <div class="feature-text">
+ <p>Classifies construction era automatically: Solid Brick (pre-1920) · Uninsulated Cavity (1920–1975) · Insulated Cavity (post-1975) · Modern (post-2000). Different problems need different solutions.</p>
+ </div>
+ </div>
+ </div>
+
+ <div class="claude-box" style="margin-top:10px;">
+ <h3>📋 Retrofit Report Generator</h3>
+ <div class="feature-row">
+ <div class="feature-text">
+ <p>Claude synthesises all building data into a ranked, council-ready markdown report with retrofit action, annual GBP savings, CO₂ figures, payback period, and grant eligibility per property.</p>
+ </div>
+ </div>
+ </div>
+
+ <div style="margin-top:20px;">
+ <div class="col-title">Demo Results 3 Buildings</div>
+ <div class="result-cards">
+ <div class="result-card" style="border-color: #E63946;">
+ <div class="rc-header" style="background:#E63946;">🔴 HIGH RISK Solid Brick Wall</div>
+ <div class="rc-body">
+ <div class="u-val">1.8 W/m²K</div>
+ <div class="rc-desc">6× worse than current UK Building Regs (≤0.18). Claude: uninsulated solid brick. Recommended: external solid wall insulation. Saving: ~£820/yr.</div>
+ </div>
+ </div>
+ <div class="result-card" style="border-color: #F4A261;">
+ <div class="rc-header" style="background:#F4A261; color:#0D1B2A;">🟡 MEDIUM RISK Thermal Bridge</div>
+ <div class="rc-body">
+ <div class="u-val">1.1 W/m²K</div>
+ <div class="rc-desc">Horizontal hot band at floor-slab junction. Claude: concrete slab interrupting insulation layer. Recommended: thermal break + internal dry lining.</div>
+ </div>
+ </div>
+ <div class="result-card" style="border-color: #2EC4B6;">
+ <div class="rc-header" style="background:#2EC4B6; color:#0D1B2A;">🟢 LOW RISK Insulated Cavity</div>
+ <div class="rc-body">
+ <div class="u-val">0.12 W/m²K</div>
+ <div class="rc-desc">Near-outdoor surface temperature. Claude: full-fill cavity insulation performing correctly. No immediate intervention required.</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- COL 3: IMPACT + TECH STACK -->
+ <div class="col">
+ <div class="col-title">Impact at Scale</div>
+ <h2>Drone Surveys Cut Cost by 250× At National Scale</h2>
+
+ <div class="impact-grid">
+ <div class="impact-card">
+ <span class="iv">~£2</span>
+ <span class="iu">per home via drone</span>
+ <div class="il">vs £500 traditional survey</div>
+ </div>
+ <div class="impact-card">
+ <span class="iv">1,000</span>
+ <span class="iu">homes / hour</span>
+ <div class="il">Pipeline throughput</div>
+ </div>
+ <div class="impact-card">
+ <span class="iv">£820</span>
+ <span class="iu">avg / year saved</span>
+ <div class="il">Per retrofitted home</div>
+ </div>
+ <div class="impact-card">
+ <span class="iv">1.8 t</span>
+ <span class="iu">CO₂ / year saved</span>
+ <div class="il">Per retrofitted home</div>
+ </div>
+ </div>
+
+ <ul class="points" style="margin-top:14px;">
+ <li>One 10-minute drone flight replaces a week of manual surveyors same street, £2 vs £500 per home</li>
+ <li>Directly aligns with Great British Insulation Scheme (GBIS) and ECO4 grant programmes</li>
+ <li>Scalable to national level processes drone footage as fast as it is captured</li>
+ <li>Democratises access to retrofit intelligence for councils with limited budgets</li>
+ </ul>
+
+ <div style="margin-top:20px;">
+ <div class="col-title">Tech Stack</div>
+ <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:14px;">
+ <tr style="background:#132338;">
+ <td style="padding:7px 10px; color:var(--amber); font-weight:700; border-bottom:1px solid #1E3550;">LLM / Vision</td>
+ <td style="padding:7px 10px; color:var(--light); border-bottom:1px solid #1E3550;">Claude claude-sonnet-4-6 (Anthropic API)</td>
+ </tr>
+ <tr>
+ <td style="padding:7px 10px; color:var(--amber); font-weight:700; border-bottom:1px solid #1E3550;">Backend</td>
+ <td style="padding:7px 10px; color:var(--light); border-bottom:1px solid #1E3550;">FastAPI · Python 3.11</td>
+ </tr>
+ <tr style="background:#132338;">
+ <td style="padding:7px 10px; color:var(--amber); font-weight:700; border-bottom:1px solid #1E3550;">CV / Physics</td>
+ <td style="padding:7px 10px; color:var(--light); border-bottom:1px solid #1E3550;">OpenCV · NumPy · SciPy</td>
+ </tr>
+ <tr>
+ <td style="padding:7px 10px; color:var(--amber); font-weight:700; border-bottom:1px solid #1E3550;">Data</td>
+ <td style="padding:7px 10px; color:var(--light); border-bottom:1px solid #1E3550;">FLIR dataset · Zenodo TBBR · Synthetic</td>
+ </tr>
+ <tr style="background:#132338;">
+ <td style="padding:7px 10px; color:var(--amber); font-weight:700;">Testing / CI</td>
+ <td style="padding:7px 10px; color:var(--light);">pytest · GitHub Actions · Docker</td>
+ </tr>
+ </table>
+ </div>
+
+ <div style="margin-top:16px;">
+ <div class="col-title">Physics Reference</div>
+ <div style="background:#0A1828; border-left:3px solid var(--orange); padding:12px 14px; border-radius:0 6px 6px 0; font-family:monospace; font-size:13px;">
+ <div style="color:var(--amber);">Q = U × A × (T<sub>in</sub> − T<sub>out</sub>)</div>
+ <div style="color:var(--mid); font-size:11px; margin-top:6px;">
+ Q = heat loss (W) &nbsp;|&nbsp; U = thermal transmittance (W/m²K)<br>
+ A = facade area (m²) &nbsp;|&nbsp; ΔT = indoor–outdoor temp (K)
+ </div>
+ </div>
+
+ <div style="margin-top:10px; font-size:11px; color:var(--mid);">
+ <strong style="color:var(--amber);">UK U-Value Benchmarks:</strong><br>
+ Solid brick (uninsulated): 2.0–2.1 W/m²K<br>
+ Cavity wall (uninsulated): 1.5–1.6 W/m²K<br>
+ Cavity wall (insulated): 0.3–0.6 W/m²K<br>
+ Current UK Building Regs target: <strong style="color:var(--orange);">≤ 0.18 W/m²K</strong>
+ </div>
+ </div>
+ </div>
+
+ </div><!-- end .grid -->
+
+ <!-- FOOTER -->
+ <div class="footer">
+ <div>
+ <p><strong>THERMAL</strong> · Team TBD · Anthropic AI Hackathon</p>
+ <p style="margin-top:3px;">Rapid Thermal Performance Assessment powered by Claude AI</p>
+ </div>
+ <div class="stack-pills">
+ <span class="pill">🚁 Drone Survey</span>
+ <span class="pill">Claude AI</span>
+ <span class="pill">FastAPI</span>
+ <span class="pill">OpenCV</span>
+ <span class="pill">Physics-backed</span>
+ <span class="pill">250× cheaper</span>
+ </div>
+ <div style="text-align:right;">
+ <p style="color:var(--orange); font-weight:700; font-size:14px;">"£500 survey → £2 drone flight"</p>
+ <p>One flight. Every building. Zero surveyors.</p>
+ </div>
+ </div>
+
+</div>
+</body>
+</html>
